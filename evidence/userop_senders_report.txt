@@ -1,0 +1,317 @@
+Who acted? ERC-4337 UserOperation senders for the Ethereum JPMD events
+The transaction From is the bundler; the UserOperationEvent sender is the smart-account actor.
+
+Ethereum RPC: https://eth.drpc.org
+Base RPC: https://mainnet.base.org
+
+======================================================================
+Scanning block 26224951 (deployment + role grants)
+======================================================================
+Transactions in block: 276
+
+Block: 26224951 (deployment + role grants)
+  Transaction hash: 0xa7738b95df84f8c09ba0b377ae96b41c7ccb73dc0908c05da9a2c9eac72613e8
+  Transaction From (bundler): 0x7202932b3BE70EDF0657D5BaDa261D610e0D7db9
+  NOTE: Transaction From is the bundler, not necessarily the JPMD administrator.
+  Token events: Upgraded, CapUpdated, LockPeriodUpdated, LockExpiryPeriodUpdated, RoleGranted, RoleGranted, RoleGranted, RoleGranted, RoleGranted, RoleGranted, Initialized
+  UserOperation sender: 0xF5118eD493cd84f4Fc9749ece08D4462cbeB7e25
+     Matched known role account: DEFAULT_ADMIN
+     Paymaster: 0x2cc0c7981D846b9F2a16276556f6e8cb52BfB633
+     Nonce: 2
+     Success: True
+     Actual gas cost: 30872188803822
+     Actual gas used: 516167
+
+Block scan summary:
+  EntryPoint transactions scanned: 5
+  EntryPoint transactions touching JPMD: 1
+  Missing receipts skipped: 0
+
+======================================================================
+Scanning block 26225280 (LockPeriodUpdated)
+======================================================================
+Transactions in block: 202
+
+Block: 26225280 (LockPeriodUpdated)
+  Transaction hash: 0x9d108ace2ab19c2a973c9d459422bc8d074e2847f20c2971286ca217cbbc0655
+  Transaction From (bundler): 0x7202932b3BE70EDF0657D5BaDa261D610e0D7db9
+  NOTE: Transaction From is the bundler, not necessarily the JPMD administrator.
+  Token events: LockPeriodUpdated
+  UserOperation sender: 0xF5118eD493cd84f4Fc9749ece08D4462cbeB7e25
+     Matched known role account: DEFAULT_ADMIN
+     Paymaster: 0x2cc0c7981D846b9F2a16276556f6e8cb52BfB633
+     Nonce: 3
+     Success: True
+     Actual gas cost: 7008450344660
+     Actual gas used: 115855
+
+Block scan summary:
+  EntryPoint transactions scanned: 4
+  EntryPoint transactions touching JPMD: 1
+  Missing receipts skipped: 0
+
+======================================================================
+Scanning block 26225286 (LockExpiryPeriodUpdated)
+======================================================================
+Transactions in block: 246
+
+Block: 26225286 (LockExpiryPeriodUpdated)
+  Transaction hash: 0xe812c2cc63e6f01e650abedb11f8a28af9dfc6dae41fddedfb169a583d360484
+  Transaction From (bundler): 0x7202932b3BE70EDF0657D5BaDa261D610e0D7db9
+  NOTE: Transaction From is the bundler, not necessarily the JPMD administrator.
+  Token events: LockExpiryPeriodUpdated
+  UserOperation sender: 0xF5118eD493cd84f4Fc9749ece08D4462cbeB7e25
+     Matched known role account: DEFAULT_ADMIN
+     Paymaster: 0x2cc0c7981D846b9F2a16276556f6e8cb52BfB633
+     Nonce: 4
+     Success: True
+     Actual gas cost: 7218150438114
+     Actual gas used: 116214
+
+Block scan summary:
+  EntryPoint transactions scanned: 2
+  EntryPoint transactions touching JPMD: 1
+  Missing receipts skipped: 0
+
+======================================================================
+Scanning block 26225316 (TimeLockStarted)
+======================================================================
+Transactions in block: 226
+
+Block: 26225316 (TimeLockStarted)
+  Transaction hash: 0x1a4337ad097fa349d82e1548a70cb1add5f6e1af30b107bccfcc10331c819934
+  Transaction From (bundler): 0xe469Ee44D92Bb173b7EDc576EBB09dA55Dbfe32e
+  NOTE: Transaction From is the bundler, not necessarily the JPMD administrator.
+  Token events: TimeLockStarted
+  UserOperation sender: 0x459b2E4aa2d9d60322ef904aC6B1885509C85150
+     Matched known role account: ALLOWLIST
+     Paymaster: 0x2cc0c7981D846b9F2a16276556f6e8cb52BfB633
+     Nonce: 1
+     Success: True
+     Actual gas cost: 9694135769472
+     Actual gas used: 139986
+
+Block scan summary:
+  EntryPoint transactions scanned: 4
+  EntryPoint transactions touching JPMD: 1
+  Missing receipts skipped: 0
+
+======================================================================
+Scanning block 26225421 (CapUpdated)
+======================================================================
+Transactions in block: 249
+
+Block: 26225421 (CapUpdated)
+  Transaction hash: 0x11ac48fb6470aff44731fc9b8ebae981dea529998fea08e6ebedc97dcc45a1f6
+  Transaction From (bundler): 0x7202932b3BE70EDF0657D5BaDa261D610e0D7db9
+  NOTE: Transaction From is the bundler, not necessarily the JPMD administrator.
+  Token events: CapUpdated
+  UserOperation sender: 0xEa8863216A3828F3C163DFB9FA4d008b73ec64Fe
+     Matched known role account: ISSUER
+     Paymaster: 0x2cc0c7981D846b9F2a16276556f6e8cb52BfB633
+     Nonce: 1
+     Success: True
+     Actual gas cost: 8910930205518
+     Actual gas used: 117898
+
+Block scan summary:
+  EntryPoint transactions scanned: 2
+  EntryPoint transactions touching JPMD: 1
+  Missing receipts skipped: 0
+
+======================================================================
+Scanning block 26225992 (AccountAllowed)
+======================================================================
+Transactions in block: 445
+
+Block: 26225992 (AccountAllowed)
+  Transaction hash: 0xb656e89aa04743b81e6ac03c4714c22ec6fbe7450feed70593d095f23f14f8c5
+  Transaction From (bundler): 0x7202932b3BE70EDF0657D5BaDa261D610e0D7db9
+  NOTE: Transaction From is the bundler, not necessarily the JPMD administrator.
+  Token events: AccountAllowed
+  UserOperation sender: 0x459b2E4aa2d9d60322ef904aC6B1885509C85150
+     Matched known role account: ALLOWLIST
+     Paymaster: 0x2cc0c7981D846b9F2a16276556f6e8cb52BfB633
+     Nonce: 2
+     Success: True
+     Actual gas cost: 9328511520000
+     Actual gas used: 144000
+
+Block scan summary:
+  EntryPoint transactions scanned: 12
+  EntryPoint transactions touching JPMD: 1
+  Missing receipts skipped: 0
+
+======================================================================
+Scanning block 26356146 (Paused)
+======================================================================
+Transactions in block: 396
+
+Block: 26356146 (Paused)
+  Transaction hash: 0x21e20f390ac6cf450a16be40c659c8ca1f94e4fdc968b0049b5873a707b9ddc8
+  Transaction From (bundler): 0xc8564726Aaa50cF006EA28C5ef2daDD85A26B723
+  NOTE: Transaction From is the bundler, not necessarily the JPMD administrator.
+  Token events: Paused
+  UserOperation sender: 0xDd30c94be273503B41C3cA17E9BD37BCD57C9E32
+     Matched known role account: PAUSER
+     Paymaster: 0x2cc0c7981D846b9F2a16276556f6e8cb52BfB633
+     Nonce: 1
+     Success: True
+     Actual gas cost: 21731142337552
+     Actual gas used: 133372
+
+Block scan summary:
+  EntryPoint transactions scanned: 12
+  EntryPoint transactions touching JPMD: 1
+  Missing receipts skipped: 0
+
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+
+=
+BASE TOKEN HOLDERS: CODE AND OWNER INSPECTION
+======================================================================
+
+Checking Base address: 0xAF66bdc2909446CC44e4C7b1Eb31C77039f6c8E6
+  Code bytes: 0
+  Address appears to be a plain key-controlled EOA (no contract code).
+
+Checking Base address: 0xB306a959F03B79C33463437D33e92E7abE68bcF7
+  Code bytes: 0
+  Address appears to be a plain key-controlled EOA (no contract code).

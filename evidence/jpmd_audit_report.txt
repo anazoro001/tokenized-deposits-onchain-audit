@@ -1,0 +1,158 @@
+JPMD read-only audit  -  generated 2026-11-28 07:31:18 UTC
+
+==============================================================================
+ETHEREUM  (JPMD proxy)
+==============================================================================
+Snapshot block: 26512244  hex: 0x1948b74
+Block hash:     0xa0e9547e91bf362589cbe9f67b7fa3033126072857bb491c981c5c0f12af8214
+Block time:     2026-11-28 07:31:11 UTC
+Token address:  0xb2906cCED1b2c8330480414CeFA1eb52bDBd73A3
+Implementation (EIP-1967 slot): 0x390eaE68465090E8a1e4b202B5cCB6ae3142583f
+
+--- eth_call reads (record these raw outputs) ---
+name: JPMD
+   raw: 0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000044a504d4400000000000000000000000000000000000000000000000000000000
+symbol: JPMD
+   raw: 0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000044a504d4400000000000000000000000000000000000000000000000000000000
+decimals: 2
+   raw: 0x0000000000000000000000000000000000000000000000000000000000000002
+totalSupply: 0 raw  =  0.00 JPMD
+   raw: 0x0000000000000000000000000000000000000000000000000000000000000000
+cap: 1000000000 raw  =  10,000,000.00 JPMD
+   raw: 0x000000000000000000000000000000000000000000000000000000003b9aca00
+lockPeriod: 7200 raw  =  7200 seconds
+   raw: 0x0000000000000000000000000000000000000000000000000000000000001c20
+lockExpiryPeriod: 86400 raw  =  86400 seconds
+   raw: 0x0000000000000000000000000000000000000000000000000000000000015180
+paused: True
+   raw: 0x0000000000000000000000000000000000000000000000000000000000000001
+
+--- all event logs emitted by the token contract ---
+!! Could not read event logs from this RPC: HTTP 403 Forbidden from https://ethereum-rpc.publicnode.com (this endpoint blocks eth_getLogs)
+!! Continuing without logs. Use the explorer Events / Transfers / Holders tabs for events, or set a different *_LOGS_RPC.
+Total log entries: 0
+Counts by event: 
+
+Non-Transfer events (oldest first):
+
+Transfer events: 0  (mints=0, burns=0, wallet-to-wallet=0)
+Total minted: 0.00   total burned: 0.00   net: 0.00
+Matches totalSupply() read: True
+Holders with non-zero balance (from Transfer logs): 0
+
+--- roles (RoleGranted / RoleRevoked events, confirmed with hasRole at the snapshot block) ---
+
+--- probe: hasRole() for the six Ethereum role addresses on this chain ---
+  DEFAULT_ADMIN_ROLE   0xF5118eD493cd84f4Fc9749ece08D4462cbeB7e25  hasRole-now=True
+  ISSUER_ROLE          0xEa8863216A3828F3C163DFB9FA4d008b73ec64Fe  hasRole-now=True
+  PAUSER_ROLE          0xDd30c94be273503B41C3cA17E9BD37BCD57C9E32  hasRole-now=True
+  BURNER_ROLE          0x301Da771EFE1565e666A5Bd654C70cfe18057694  hasRole-now=True
+  ALLOWLIST_ROLE       0x459b2E4aa2d9d60322ef904aC6B1885509C85150  hasRole-now=True
+  UPGRADER_ROLE        0xDA6233BF14456211749a44747c18795884063701  hasRole-now=True
+(role_holders below come from this probe only, because event logs were unavailable)
+
+--- role accounts: code and owner() ---
+  0x2cc0c7981D846b9F2a16276556f6e8cb52BfB633: contract=True code_bytes=144 impl=0xB4e809AB8E9990aB0465A2eDB80a907aA5c2a3e4 
+  0x301Da771EFE1565e666A5Bd654C70cfe18057694: contract=True code_bytes=61 impl=0x8E8e658E22B12ada97B402fF0b044D6A325013C7  | owner(): 0x47aF7dD610A3c9a1bD581709428167bA31Cfa760 (owner code bytes: 0)
+  0x459b2E4aa2d9d60322ef904aC6B1885509C85150: contract=True code_bytes=61 impl=0x8E8e658E22B12ada97B402fF0b044D6A325013C7  | owner(): 0x7DD2dd26023e57Ae96fe0A6C338e3d5847c9838d (owner code bytes: 0)
+  0xDA6233BF14456211749a44747c18795884063701: contract=True code_bytes=61 impl=0x8E8e658E22B12ada97B402fF0b044D6A325013C7  | owner(): 0x1BAe7c65108aF4989B648f53F9EE849AC4634d14 (owner code bytes: 0)
+  0xDd30c94be273503B41C3cA17E9BD37BCD57C9E32: contract=True code_bytes=61 impl=0x8E8e658E22B12ada97B402fF0b044D6A325013C7  | owner(): 0x8618d678b599831bAdB5Eaf4659A22Cc249349d2 (owner code bytes: 0)
+  0xEa8863216A3828F3C163DFB9FA4d008b73ec64Fe: contract=True code_bytes=61 impl=0x8E8e658E22B12ada97B402fF0b044D6A325013C7  | owner(): 0xCDe884dE4e7893Da888FFFc2613fF9F15915A4E5 (owner code bytes: 0)
+  0xF5118eD493cd84f4Fc9749ece08D4462cbeB7e25: contract=True code_bytes=61 impl=0x8E8e658E22B12ada97B402fF0b044D6A325013C7  | owner(): 0x98bc9a55FdC1f866A73a66D467Cbd8D5Ddf78AfD (owner code bytes: 0)
+
+==============================================================================
+BASE  (JPMD token)
+==============================================================================
+Snapshot block: 63303597  hex: 0x3c5efad
+Block hash:     0x9d568890661dcba9478f77a6e0cd25d10c98cdb34d5134a8cc33bf205dab5857
+Block time:     2026-11-28 07:31:35 UTC
+Token address:  0x7e0AEdc93d9f898bE835A44BFcA3842E52416B82
+Implementation (EIP-1967 slot): 0x620244706Ba6c771eC417662A0Bfb6Fe6D1C5AE2
+
+--- eth_call reads (record these raw outputs) ---
+name: JPMD
+   raw: 0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000044a504d4400000000000000000000000000000000000000000000000000000000
+symbol: JPMD
+   raw: 0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000044a504d4400000000000000000000000000000000000000000000000000000000
+decimals: 2
+   raw: 0x0000000000000000000000000000000000000000000000000000000000000002
+totalSupply: 100100000 raw  =  1,001,000.00 JPMD
+   raw: 0x0000000000000000000000000000000000000000000000000000000005f767a0
+cap: 500000000 raw  =  5,000,000.00 JPMD
+   raw: 0x000000000000000000000000000000000000000000000000000000001dcd6500
+lockPeriod: 7200 raw  =  7200 seconds
+   raw: 0x0000000000000000000000000000000000000000000000000000000000001c20
+lockExpiryPeriod: 86400 raw  =  86400 seconds
+   raw: 0x0000000000000000000000000000000000000000000000000000000000015180
+paused: False
+   raw: 0x0000000000000000000000000000000000000000000000000000000000000000
+
+--- all event logs emitted by the token contract ---
+!! Could not read event logs from this RPC: eth_getLogs keeps failing (eth_getLogs failed after retries: None). Try a different RPC provider or a later BASE_FROM_BLOCK.
+!! Continuing without logs. Use the explorer Events / Transfers / Holders tabs for events, or set a different *_LOGS_RPC.
+Total log entries: 0
+Counts by event: 
+
+Non-Transfer events (oldest first):
+
+Transfer events: 0  (mints=0, burns=0, wallet-to-wallet=0)
+Total minted: 0.00   total burned: 0.00   net: 0.00
+Matches totalSupply() read: False
+Holders with non-zero balance (from Transfer logs): 0
+
+--- roles (RoleGranted / RoleRevoked events, confirmed with hasRole at the snapshot block) ---
+
+--- probe: hasRole() for the six Ethereum role addresses on this chain ---
+  DEFAULT_ADMIN_ROLE   0xF5118eD493cd84f4Fc9749ece08D4462cbeB7e25  hasRole-now=False
+  ISSUER_ROLE          0xEa8863216A3828F3C163DFB9FA4d008b73ec64Fe  hasRole-now=False
+  PAUSER_ROLE          0xDd30c94be273503B41C3cA17E9BD37BCD57C9E32  hasRole-now=False
+  BURNER_ROLE          0x301Da771EFE1565e666A5Bd654C70cfe18057694  hasRole-now=False
+  ALLOWLIST_ROLE       0x459b2E4aa2d9d60322ef904aC6B1885509C85150  hasRole-now=False
+  UPGRADER_ROLE        0xDA6233BF14456211749a44747c18795884063701  hasRole-now=False
+(role_holders below come from this probe only, because event logs were unavailable)
+
+--- role accounts: code and owner() ---
+  0x301Da771EFE1565e666A5Bd654C70cfe18057694: contract=False code_bytes=0 impl=None 
+  0x459b2E4aa2d9d60322ef904aC6B1885509C85150: contract=False code_bytes=0 impl=None 
+  0xDA6233BF14456211749a44747c18795884063701: contract=False code_bytes=0 impl=None 
+  0xDd30c94be273503B41C3cA17E9BD37BCD57C9E32: contract=False code_bytes=0 impl=None 
+  0xEa8863216A3828F3C163DFB9FA4d008b73ec64Fe: contract=False code_bytes=0 impl=None 
+  0xF5118eD493cd84f4Fc9749ece08D4462cbeB7e25: contract=False code_bytes=0 impl=None 
+
+==============================================================================
+CROSS-CHAIN COMPARISON
+==============================================================================
+decimals           ETH=2   BASE=2
+totalSupply        ETH=0   BASE=100100000
+cap                ETH=1000000000   BASE=500000000
+paused             ETH=True   BASE=False
+lockPeriod         ETH=7200   BASE=7200
+lockExpiryPeriod   ETH=86400   BASE=86400
+transfer_count     ETH=0   BASE=0
+ALLOWLIST_ROLE       ETH=['0x459b2E4aa2d9d60322ef904aC6B1885509C85150']
+                     BASE=[]
+                     same address on both chains: False
+BURNER_ROLE          ETH=['0x301Da771EFE1565e666A5Bd654C70cfe18057694']
+                     BASE=[]
+                     same address on both chains: False
+DEFAULT_ADMIN_ROLE   ETH=['0xF5118eD493cd84f4Fc9749ece08D4462cbeB7e25']
+                     BASE=[]
+                     same address on both chains: False
+ISSUER_ROLE          ETH=['0xEa8863216A3828F3C163DFB9FA4d008b73ec64Fe']
+                     BASE=[]
+                     same address on both chains: False
+PAUSER_ROLE          ETH=['0xDd30c94be273503B41C3cA17E9BD37BCD57C9E32']
+                     BASE=[]
+                     same address on both chains: False
+UPGRADER_ROLE        ETH=['0xDA6233BF14456211749a44747c18795884063701']
+                     BASE=[]
+                     same address on both chains: False
+
+--- implementation bytecode comparison ---
+ETH implementation 0x390eaE68465090E8a1e4b202B5cCB6ae3142583f: 16663 bytes
+   keccak(full)=0xbb262a074298aceb9903211cd6c28cd1fb794eec3acf583b3b4a6d0eed58a48d
+   keccak(without metadata)=0xac9932513a91ca3174651f8e711dbb624099df497b4821378744d5ce1d6a4d59
+BASE implementation 0x620244706Ba6c771eC417662A0Bfb6Fe6D1C5AE2: 16663 bytes
+   keccak(full)=0x54482cb3d57245f9725926e25aaa5f9f6ab3890a739c9df6d313bc27e8c19647
+   keccak(without metadata)=0x153e8f8d9ab36e91df6e7c2c5950bf1c9cf019cc73b6c96b4fcb810251fd136c
+Identical bytecode: False   |   identical ignoring compiler metadata: False
