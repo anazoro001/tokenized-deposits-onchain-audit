@@ -2,7 +2,7 @@
 
 **Financial institutions use two kinds of ledgers for tokenized deposits: private permissioned networks that the bank runs itself, such as [Citi Token Services](https://www.citigroup.com/global/news/press-release/2026/citi-token-services-expands-global-footprint-japan-united-arab-emirates) and HSBC's [Tokenised Deposit Service](https://www.about.hsbc.com.hk/news-and-media/hsbc-and-standard-chartered-execute-first-live-tokenised-deposit-transaction-on-swifts-blockchain), and public EVM blockchains where a bank issues a restricted token, as [JPMorgan does with JPM Coin (JPMD) on Base and Ethereum](https://www.jpmorgan.com/payments/newsroom/jpm-coin-live-on-ethereum). In both models the bank keeps control: on the JPMD contract I inspected on Ethereum, an allowlist, a pause switch and separate issuer, burner, allowlist and upgrader roles decide who can hold and move the token.**
 
-*Author: [TODO: your name / handle] · Written 28 November 2026 · All on-chain reads are read-only and pinned to block numbers and hashes (see [Evidence](#4-what-i-checked-myself-the-jpmd-contracts-on-ethereum-and-base)) · This is research, not legal or financial advice.*
+*Author: Anazoro · Written 28 November 2026 · All on-chain reads are read-only and pinned to block numbers and hashes (see [Evidence](#4-what-i-checked-myself-the-jpmd-contracts-on-ethereum-and-base)) · This is research, not legal or financial advice.*
 
 ---
 
