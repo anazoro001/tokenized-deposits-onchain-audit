@@ -26,7 +26,7 @@
 1. **Live bank tokenized-deposit programmes split between private ledgers and public chains.** Citi says its service uses a [private-permissioned blockchain](https://www.citigroup.com/rcs/citigpa/storage/public/Japan/press-release/20260928_CT_in_Japan_and_UAE_E.pdf) and is live in seven markets. JPMorgan issues on public Ethereum and Base. HSBC says its TDS is live in [six markets](https://www.about.hsbc.com.hk/news-and-media/hsbc-and-standard-chartered-execute-first-live-tokenised-deposit-transaction-on-swifts-blockchain) but its release does not name the underlying ledger.
 2. **JPMorgan is the clearest public-chain case.** It issued JPM Coin (JPMD) [on Base in November 2025 and on Ethereum on 19 October 2026](https://www.jpmorgan.com/payments/newsroom/jpm-coin-live-on-ethereum), for institutional clients.
 3. **The public-chain token is not an open asset.** The Ethereum implementation has an allowlist, a pause function, a timelocked allowlisting step and an upgradeable proxy design, and every admin action in its history was signed by the account that holds the role the code requires. `ON-CHAIN`
-4. **A "live" announcement and the on-chain state can differ.** At every read I took on Ethereum (latest: block 26512244, 28 Nov 2026 07:31:11 UTC) the JPMD contract was paused with zero supply. On Base, the same day, supply was 1,001,000.00 JPMD and the contract was not paused. `ON-CHAIN`
+4. **A "live" announcement and the on-chain state can differ.** At my latest Ethereum snapshot (block 26529857, 30 Nov 2026), the JPMD contract was paused with zero supply. On Base, supply was 1,001,000.00 JPMD and the contract was not paused. `ON-CHAIN`
 5. **Banks are connecting ledgers rather than picking one.** Swift's blockchain-based ledger acts as an [orchestration layer](https://www.about.hsbc.com.hk/news-and-media/hsbc-and-standard-chartered-execute-first-live-tokenised-deposit-transaction-on-swifts-blockchain) between banks' own tokenized-deposit systems, with [17 banks in the pilot](https://www.businesswire.com/news/home/20260708432053/en/Swifts-Blockchain-Ledger-Ready-for-Use-as-17-Banks-Set-to-Pioneer-Tokenised-Cross-Border-Payments-on-Trusted-Global-Infrastructure).
 
 ---
@@ -86,9 +86,9 @@ I wanted to test the claim that a bank token on a public chain is still controll
 
 The Etherscan "Read as Proxy" view returned the same values as my raw RPC calls, so two independent routes agree. Raw outputs: block 26512244 in [`evidence/jpmd_audit_report.txt`](evidence/jpmd_audit_report.txt); block 26494128 in [`evidence/eth_reads_block_26494128.txt`](evidence/eth_reads_block_26494128.txt) (from my first read script). Screenshots: `evidence/screenshots/`. Actor table: `evidence/userop_senders_report.txt`.
 
-### 4.2 Ethereum: the complete event history (17 events)
+### 4.2 Ethereum: event history
 
-Etherscan's Events tab lists 17 events for the proxy, and I counted them all. The history is short enough to read in full:
+Etherscan's Events tab showed 17 events for the proxy when checked on 28 November 2026. I reviewed the displayed history manually; this is explorer-derived evidence rather than an RPC event-log scan.
 
 | Block | When (UTC) | Event | Detail |
 |---|---|---|---|
@@ -251,6 +251,7 @@ I verified the middle column on-chain and the other two from publications. That 
 - **Any bank's liabilities or reserves.** Token supply is not a balance-sheet reconciliation.
 - **Rayls' production adoption for tokenized deposits.** I relied on Rayls' own statements and a summary of the central bank's pilot report.
 - **Anything after 28 November 2026 07:31 UTC.** These are snapshots. Contract state can change.
+- **Scope disclaimer:** This repository documents a read-only, snapshot-based on-chain investigation. It is not a formal smart-contract security audit, proof-of-reserves verification, legal assessment, or verification of JPMD's internal controls.
 
 ---
 
@@ -263,7 +264,7 @@ I verified the middle column on-chain and the other two from publications. That 
 │   ├── jpmd_audit.py                      read-only audit script (no keys, no transactions)
 │   └── userop_senders.py                  resolves who actually acted in each ERC-4337 transaction
 └── evidence/
-    ├── jpmd_audit_report.txt              raw script output at Ethereum block 26512244 / Base block 63303597
+    ├── jpmd_audit_report.txt              raw script output at Ethereum block 26529857 / Base block 63303597
     ├── eth_reads_block_26494128.txt       the earlier Ethereum snapshot (raw outputs, block hash, time)
     ├── userop_senders_report.txt          actor per event
     ├── the two BaseScan CSV exports        used for the 48-transfer reconciliation
@@ -296,7 +297,7 @@ curl -s -X POST $ETH_RPC -H 'content-type: application/json' --data \
 
 Implementation address: `eth_getStorageAt(proxy, 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc)`. State reads older than a few minutes may need an archive node; if a call fails, read at the latest block and record it.
 
-Some public RPC endpoints reject `eth_getLogs`. The script reports that and continues. In `evidence/jpmd_audit_report.txt` the log-based sections (event counts, transfer counts, supply reconciliation) were therefore **not evaluated**; any zero shown there means "unknown", not "none". Event history for Ethereum comes from Etherscan's Events tab, and the Base transfer history from BaseScan's CSV exports.
+Some public RPC endpoints reject historical `eth_getLogs` queries. The script reports this limitation and continues with independent direct contract reads. When event-log retrieval fails, event counts, transfer counts, holder reconstruction, and supply reconciliation are reported as unavailable or not evaluated; an unavailable result must not be interpreted as zero activity. Ethereum's event history was reviewed through Etherscan's Events tab, while Base transfer history and holder balances were independently obtained from BaseScan's CSV exports and Holders tab.
 
 ---
 
