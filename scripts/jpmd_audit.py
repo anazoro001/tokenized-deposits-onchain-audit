@@ -22,7 +22,8 @@ from Crypto.Hash import keccak
 # =====================  EDIT THESE THREE LINES  =====================
 ETH_RPC = "https://ethereum-rpc.publicnode.com"
 BASE_RPC = "https://mainnet.base.org"   # public Base RPC; replace with your provider URL if it rate-limits
-BASE_FROM_BLOCK = 0                      # set to the block where the Base token contract was created (see steps in chat)
+# Base JPMD deployment block. Start scanning from contract creation.
+BASE_FROM_BLOCK = 31811274
 # Optional: a DIFFERENT endpoint used only for eth_getLogs (some free RPCs block it with HTTP 403). "" = reuse the main RPC.
 ETH_LOGS_RPC = ""
 BASE_LOGS_RPC = ""
