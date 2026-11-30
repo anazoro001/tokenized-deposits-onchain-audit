@@ -22,8 +22,7 @@ from Crypto.Hash import keccak
 # =====================  EDIT THESE THREE LINES  =====================
 ETH_RPC = "https://ethereum-rpc.publicnode.com"
 BASE_RPC = "https://mainnet.base.org"   # public Base RPC; replace with your provider URL if it rate-limits
-# Base JPMD deployment block. Start scanning from contract creation.
-BASE_FROM_BLOCK = 31811274
+BASE_FROM_BLOCK = 31811274                     # set to the block where the Base token contract was created (see steps in chat)
 # Optional: a DIFFERENT endpoint used only for eth_getLogs (some free RPCs block it with HTTP 403). "" = reuse the main RPC.
 ETH_LOGS_RPC = ""
 BASE_LOGS_RPC = ""
@@ -314,7 +313,7 @@ def audit_chain(label, url, token, from_block, extra_accounts, logs_url=None):
         out(f"!! Could not read event logs from this RPC: {e}")
         out("!! Continuing without logs. Use the explorer Events / Transfers / Holders tabs for events, or set a different *_LOGS_RPC.")
     res["logs_ok"] = logs_ok
-    out(f"Total log entries: {len(logs)}")
+    out(f"Total log entries: {len(logs) if logs_ok else 'N/A (scan failed)'}")
     decoded = []
     counts = {}
     for lg in logs:
@@ -338,33 +337,101 @@ def audit_chain(label, url, token, from_block, extra_accounts, logs_url=None):
         out(f"  block {bn} | {get_block(url, bn)['time']} | {name} | {det} | tx {tx}")
 
     # transfers / holders
-    mints = burns = moves = 0
-    minted = burned = 0
-    bal = {}
-    for bn, li, name, info, tx in transfers:
-        f, t_, v = info["from"], info["to"], info["value"]
-        if f == ZERO.replace("0x", "0x") or f.lower() == ZERO:
-            mints += 1
-            minted += v
-        elif t_.lower() == ZERO:
-            burns += 1
-            burned += v
+    # transfers / holders
+    if not logs_ok:
+        out("\n--- transfers / holders ---")
+        out("Historical event scan: UNAVAILABLE")
+        out("Transfer events: N/A")
+        out("Mints: N/A")
+        out("Burns: N/A")
+        out("Wallet-to-wallet transfers: N/A")
+        out("Total minted: N/A")
+        out("Total burned: N/A")
+        out("Net minted: N/A")
+        out("Supply reconciliation: NOT EVALUATED")
+        out("Holders with non-zero balance: N/A")
+
+        res["transfer_count"] = None
+        res["mint_count"] = None
+        res["burn_count"] = None
+        res["holder_count"] = None
+        res["supply_reconciliation"] = None
+
+    else:
+        mints = burns = moves = 0
+        minted = burned = 0
+        bal = {}
+
+        for bn, li, name, info, tx in transfers:
+            f, t_, v = info["from"], info["to"], info["value"]
+
+            if f.lower() == ZERO.lower():
+                mints += 1
+                minted += v
+
+            elif t_.lower() == ZERO.lower():
+                burns += 1
+                burned += v
+
+            else:
+                moves += 1
+
+            bal[f] = bal.get(f, 0) - v
+            bal[t_] = bal.get(t_, 0) + v
+
+        out(
+            f"\nTransfer events: {len(transfers)} "
+            f"(mints={mints}, burns={burns}, wallet-to-wallet={moves})"
+        )
+
+        out(
+            f"Total minted: {fmt_amt(minted, dec)} "
+            f"total burned: {fmt_amt(burned, dec)} "
+            f"net: {fmt_amt(minted - burned, dec)}"
+        )
+
+        if "totalSupply" in res:
+            reconciliation = minted - burned == res["totalSupply"]
+
+            out(f"Matches totalSupply() read: {reconciliation}")
+            res["supply_reconciliation"] = reconciliation
+
         else:
-            moves += 1
-        bal[f] = bal.get(f, 0) - v
-        bal[t_] = bal.get(t_, 0) + v
-    out(f"\nTransfer events: {len(transfers)}  (mints={mints}, burns={burns}, wallet-to-wallet={moves})")
-    out(f"Total minted: {fmt_amt(minted, dec)}   total burned: {fmt_amt(burned, dec)}   net: {fmt_amt(minted - burned, dec)}")
-    if "totalSupply" in res:
-        out(f"Matches totalSupply() read: {minted - burned == res['totalSupply']}")
-    holders = {a: v for a, v in bal.items() if a.lower() != ZERO and v != 0}
-    out(f"Holders with non-zero balance (from Transfer logs): {len(holders)}")
-    for a, v in sorted(holders.items(), key=lambda kv: -kv[1]):
-        out(f"   {a}  {fmt_amt(v, dec)} JPMD")
-    if transfers:
-        out(f"First transfer: block {transfers[0][0]} ({get_block(url, transfers[0][0])['time']}) tx {transfers[0][4]}")
-        out(f"Last transfer:  block {transfers[-1][0]} ({get_block(url, transfers[-1][0])['time']}) tx {transfers[-1][4]}")
-    res["transfer_count"] = len(transfers)
+            out("Matches totalSupply() read: N/A")
+            res["supply_reconciliation"] = None
+
+        holders = {
+            a: v for a, v in bal.items()
+            if a.lower() != ZERO.lower() and v != 0
+        }
+
+        out(
+            f"Holders with non-zero balance "
+            f"(from Transfer logs): {len(holders)}"
+        )
+
+        for a, v in sorted(holders.items(), key=lambda kv: -kv[1]):
+            out(f"   {a}  {fmt_amt(v, dec)} JPMD")
+
+        if transfers:
+            out(
+                f"First transfer: block {transfers[0][0]} "
+                f"({get_block(url, transfers[0][0])['time']}) "
+                f"tx {transfers[0][4]}"
+            )
+
+            out(
+                f"Last transfer: block {transfers[-1][0]} "
+                f"({get_block(url, transfers[-1][0])['time']}) "
+                f"tx {transfers[-1][4]}"
+            )
+
+        res["transfer_count"] = len(transfers)
+        res["mint_count"] = mints
+        res["burn_count"] = burns
+        res["holder_count"] = len(holders)
+
+  
 
     # roles
     held = {}
