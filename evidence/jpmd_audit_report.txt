@@ -1,11 +1,11 @@
-JPMD read-only audit  -  generated 2026-11-28 07:31:18 UTC
+JPMD read-only audit  -  generated 2026-11-30 18:29:27 UTC
 
 ==============================================================================
 ETHEREUM  (JPMD proxy)
 ==============================================================================
-Snapshot block: 26512244  hex: 0x1948b74
-Block hash:     0xa0e9547e91bf362589cbe9f67b7fa3033126072857bb491c981c5c0f12af8214
-Block time:     2026-11-28 07:31:11 UTC
+Snapshot block: 26529894  hex: 0x194d066
+Block hash:     0xe625d7e483eeecbe55f5bd500c6fd0fa1278b35b8ad031c178e5ec45d029b0b1
+Block time:     2026-11-30 18:29:23 UTC
 Token address:  0xb2906cCED1b2c8330480414CeFA1eb52bDBd73A3
 Implementation (EIP-1967 slot): 0x390eaE68465090E8a1e4b202B5cCB6ae3142583f
 
@@ -16,7 +16,7 @@ symbol: JPMD
    raw: 0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000044a504d4400000000000000000000000000000000000000000000000000000000
 decimals: 2
    raw: 0x0000000000000000000000000000000000000000000000000000000000000002
-totalSupply: 0 raw  =  0.00 JPMD
+totalSupply: 0 raw  =  0.00 JPMDa
    raw: 0x0000000000000000000000000000000000000000000000000000000000000000
 cap: 1000000000 raw  =  10,000,000.00 JPMD
    raw: 0x000000000000000000000000000000000000000000000000000000003b9aca00
@@ -30,15 +30,22 @@ paused: True
 --- all event logs emitted by the token contract ---
 !! Could not read event logs from this RPC: HTTP 403 Forbidden from https://ethereum-rpc.publicnode.com (this endpoint blocks eth_getLogs)
 !! Continuing without logs. Use the explorer Events / Transfers / Holders tabs for events, or set a different *_LOGS_RPC.
-Total log entries: 0
+Total log entries: N/A (scan failed)
 Counts by event: 
 
 Non-Transfer events (oldest first):
 
-Transfer events: 0  (mints=0, burns=0, wallet-to-wallet=0)
-Total minted: 0.00   total burned: 0.00   net: 0.00
-Matches totalSupply() read: True
-Holders with non-zero balance (from Transfer logs): 0
+--- transfers / holders ---
+Historical event scan: UNAVAILABLE
+Transfer events: N/A
+Mints: N/A
+Burns: N/A
+Wallet-to-wallet transfers: N/A
+Total minted: N/A
+Total burned: N/A
+Net minted: N/A
+Supply reconciliation: NOT EVALUATED
+Holders with non-zero balance: N/A
 
 --- roles (RoleGranted / RoleRevoked events, confirmed with hasRole at the snapshot block) ---
 
@@ -63,9 +70,9 @@ Holders with non-zero balance (from Transfer logs): 0
 ==============================================================================
 BASE  (JPMD token)
 ==============================================================================
-Snapshot block: 63303597  hex: 0x3c5efad
-Block hash:     0x9d568890661dcba9478f77a6e0cd25d10c98cdb34d5134a8cc33bf205dab5857
-Block time:     2026-11-28 07:31:35 UTC
+Snapshot block: 64365023  hex: 0x3d621df
+Block hash:     0x8dc21265100c190708726d3377d651bc31f8726468ba2aa74ae7a74ba8680b4d
+Block time:     2026-11-30 18:29:40 UTC
 Token address:  0x7e0AEdc93d9f898bE835A44BFcA3842E52416B82
 Implementation (EIP-1967 slot): 0x620244706Ba6c771eC417662A0Bfb6Fe6D1C5AE2
 
@@ -90,15 +97,22 @@ paused: False
 --- all event logs emitted by the token contract ---
 !! Could not read event logs from this RPC: eth_getLogs keeps failing (eth_getLogs failed after retries: None). Try a different RPC provider or a later BASE_FROM_BLOCK.
 !! Continuing without logs. Use the explorer Events / Transfers / Holders tabs for events, or set a different *_LOGS_RPC.
-Total log entries: 0
+Total log entries: N/A (scan failed)
 Counts by event: 
 
 Non-Transfer events (oldest first):
 
-Transfer events: 0  (mints=0, burns=0, wallet-to-wallet=0)
-Total minted: 0.00   total burned: 0.00   net: 0.00
-Matches totalSupply() read: False
-Holders with non-zero balance (from Transfer logs): 0
+--- transfers / holders ---
+Historical event scan: UNAVAILABLE
+Transfer events: N/A
+Mints: N/A
+Burns: N/A
+Wallet-to-wallet transfers: N/A
+Total minted: N/A
+Total burned: N/A
+Net minted: N/A
+Supply reconciliation: NOT EVALUATED
+Holders with non-zero balance: N/A
 
 --- roles (RoleGranted / RoleRevoked events, confirmed with hasRole at the snapshot block) ---
 
@@ -128,7 +142,7 @@ cap                ETH=1000000000   BASE=500000000
 paused             ETH=True   BASE=False
 lockPeriod         ETH=7200   BASE=7200
 lockExpiryPeriod   ETH=86400   BASE=86400
-transfer_count     ETH=0   BASE=0
+transfer_count     ETH=None   BASE=None
 ALLOWLIST_ROLE       ETH=['0x459b2E4aa2d9d60322ef904aC6B1885509C85150']
                      BASE=[]
                      same address on both chains: False
