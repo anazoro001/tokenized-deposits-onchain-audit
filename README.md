@@ -2,7 +2,7 @@
 
 **Financial institutions use two kinds of ledgers for tokenized deposits: private permissioned platforms run by the bank, such as [Citi Token Services](https://www.citigroup.com/global/news/press-release/2026/citi-token-services-expands-global-footprint-japan-united-arab-emirates), and public EVM blockchains where a bank issues a restricted token, as [JPMorgan does with JPM Coin (JPMD) on Base and Ethereum](https://www.jpmorgan.com/payments/newsroom/jpm-coin-live-on-ethereum). HSBC's [Tokenised Deposit Service](https://www.about.hsbc.com.hk/news-and-media/hsbc-and-standard-chartered-execute-first-live-tokenised-deposit-transaction-on-swifts-blockchain) is live in six markets without naming its ledger, and on the one token contract I could inspect directly (JPMD on Ethereum), an allowlist, a pause switch and separate issuer, burner, allowlist and upgrader roles decide who can hold and move the token.**
 
-*Author: Anazoro · Written 28 November 2026 · All on-chain reads are read-only and pinned to block numbers and hashes (see [Evidence](#4-what-i-checked-myself-the-jpmd-contracts-on-ethereum-and-base)) · This is research, not legal or financial advice.*
+*Author: Anazoro · Research started 28 November 2026 · Updated 30 November 2026 · All on-chain reads are read-only and pinned to block numbers and hashes (see [Evidence](#4-what-i-checked-myself-the-jpmd-contracts-on-ethereum-and-base)) · This is research, not legal or financial advice.*
 
 ---
 
@@ -25,9 +25,10 @@
 
 1. **Live bank tokenized-deposit programmes split between private ledgers and public chains.** Citi says its service uses a [private-permissioned blockchain](https://www.citigroup.com/rcs/citigpa/storage/public/Japan/press-release/20260928_CT_in_Japan_and_UAE_E.pdf) and is live in seven markets. JPMorgan issues on public Ethereum and Base. HSBC says its TDS is live in [six markets](https://www.about.hsbc.com.hk/news-and-media/hsbc-and-standard-chartered-execute-first-live-tokenised-deposit-transaction-on-swifts-blockchain) but its release does not name the underlying ledger.
 2. **JPMorgan is the clearest public-chain case.** It issued JPM Coin (JPMD) [on Base in November 2025 and on Ethereum on 19 October 2026](https://www.jpmorgan.com/payments/newsroom/jpm-coin-live-on-ethereum), for institutional clients.
-3. **The public-chain token is not an open asset.** The Ethereum implementation has an allowlist, a pause function, a timelocked allowlisting step and an upgradeable proxy design, and every admin action in its history was signed by the account that holds the role the code requires. `ON-CHAIN`
-4. **A "live" announcement and the on-chain state can differ.** At my latest Ethereum snapshot (block 26529857, 30 Nov 2026), the JPMD contract was paused with zero supply. On Base, supply was 1,001,000.00 JPMD and the contract was not paused. `ON-CHAIN`
-5. **Banks are connecting ledgers rather than picking one.** Swift's blockchain-based ledger acts as an [orchestration layer](https://www.about.hsbc.com.hk/news-and-media/hsbc-and-standard-chartered-execute-first-live-tokenised-deposit-transaction-on-swifts-blockchain) between banks' own tokenized-deposit systems, with [17 banks in the pilot](https://www.businesswire.com/news/home/20260708432053/en/Swifts-Blockchain-Ledger-Ready-for-Use-as-17-Banks-Set-to-Pioneer-Tokenised-Cross-Border-Payments-on-Trusted-Global-Infrastructure).
+3. **The public-chain token is not an open asset.** The Ethereum implementation has an allowlist, a pause function, a timelocked allowlisting step and an upgradeable proxy design. The admin actions I identified in the explorer history were executed by ERC-4337 smart accounts holding the corresponding roles required by the contract. `ON-CHAIN`
+4. **The issuer has a recovery-style transfer path that bypasses normal restrictions.** The verified implementation's `forcedTransfer` function directly invokes the underlying ERC-20 update, bypassing the normal pause and allowlist hooks. This is a source-code finding; I did not execute the function. `INFERRED`
+5. **A "live" announcement and the on-chain state can differ.** At my latest Ethereum snapshot (block 26529894, 30 Nov 2026), the JPMD contract was paused with zero supply. On Base, supply was 1,001,000.00 JPMD and the contract was not paused. `ON-CHAIN`
+6. **Banks are connecting ledgers rather than picking one.** Swift's blockchain-based ledger acts as an [orchestration layer](https://www.about.hsbc.com.hk/news-and-media/hsbc-and-standard-chartered-execute-first-live-tokenised-deposit-transaction-on-swifts-blockchain) between banks' own tokenized-deposit systems, with [17 banks in the pilot](https://www.businesswire.com/news/home/20260708432053/en/Swifts-Blockchain-Ledger-Ready-for-Use-as-17-Banks-Set-to-Pioneer-Tokenised-Cross-Border-Payments-on-Trusted-Global-Infrastructure).
 
 ---
 
@@ -41,7 +42,7 @@
 
 ## 3. Who uses what
 
-Status as of 28 November 2026.
+Status reviewed through 30 November 2026.
 
 | Institution / product | Ledger type | Status | Evidence | Source |
 |---|---|---|---|---|
@@ -73,18 +74,18 @@ I wanted to test the claim that a bank token on a public chain is still controll
 | Implementation (EIP-1967 slot read) | `0x390eaE68465090E8a1e4b202B5cCB6ae3142583f` | `ON-CHAIN` |
 | Created | Block 26224951, 19 Oct 2026 (same day as the [announcement](https://www.jpmorgan.com/payments/newsroom/jpm-coin-live-on-ethereum)) | `ON-CHAIN` |
 
-**State at two snapshots**
+**State across three snapshots**
 
-| Read | Block 26494128 (hash `0xc94066c9…11dd5c`) 25 Nov 2026 18:56:23 UTC | Block 26512244 (hash `0xa0e9547e…f8214`), 28 Nov 2026 07:31:11 UTC |
-|---|---|---|
-| `name()` / `symbol()` | JPMD / JPMD | JPMD / JPMD |
-| `decimals()` | 2 | 2 |
-| `totalSupply()` | 0 | 0 (0.00 JPMD) |
-| `cap()` | 1,000,000,000 raw = 10,000,000.00 JPMD | 1,000,000,000 raw = 10,000,000.00 JPMD |
-| `paused()` | true | true |
-| `lockPeriod()` / `lockExpiryPeriod()` | not recorded | 7,200 s / 86,400 s |
+| Read | Block 26494128 (hash `0xc94066c9…11dd5c`), 25 Nov 2026 18:56:23 UTC | Block 26512244 (hash `0xa0e9547e…f8214`), 28 Nov 2026 07:31:11 UTC | Block 26529894 (hash `0xe625d7e4…029b0b1`), 30 Nov 2026 18:29:23 UTC |
+|---|---|---|---|
+| `name()` / `symbol()` | JPMD / JPMD | JPMD / JPMD | JPMD / JPMD |
+| `decimals()` | 2 | 2 | 2 |
+| `totalSupply()` | 0 | 0 (0.00 JPMD) | 0 (0.00 JPMD) |
+| `cap()` | 1,000,000,000 raw = 10,000,000.00 JPMD | 1,000,000,000 raw = 10,000,000.00 JPMD | 1,000,000,000 raw = 10,000,000.00 JPMD |
+| `paused()` | true | true | true |
+| `lockPeriod()` / `lockExpiryPeriod()` | not recorded | 7,200 s / 86,400 s | 7,200 s / 86,400 s |
 
-The Etherscan "Read as Proxy" view returned the same values as my raw RPC calls, so two independent routes agree. Raw outputs: block 26512244 in [`evidence/jpmd_audit_report.txt`](evidence/jpmd_audit_report.txt); block 26494128 in [`evidence/eth_reads_block_26494128.txt`](evidence/eth_reads_block_26494128.txt) (from my first read script). Screenshots: `evidence/screenshots/`. Actor table: `evidence/userop_senders_report.txt`.
+The Etherscan "Read as Proxy" view returned the same values as my raw RPC calls, so two independent routes agree. Raw outputs: block 26529894 in [`evidence/jpmd_audit_report.txt`](evidence/jpmd_audit_report.txt); block 26512244 in the historical 28 November snapshot; block 26494128 in [`evidence/eth_reads_block_26494128.txt`](evidence/eth_reads_block_26494128) (from my first read script). Screenshots: `evidence/screenshots/`. Actor table: `evidence/userop_senders_report.txt`.
 
 ### 4.2 Ethereum: event history
 
@@ -100,7 +101,7 @@ Etherscan's Events tab showed 17 events for the proxy when checked on 28 Novembe
 | 26225992 | 19 Oct 2026 10:21:35 | `AccountAllowed` | One account added to the allowlist |
 | 26356146 | 6 Nov 2026 13:35:59 | `Paused` | Contract paused |
 
-What is **not** in the list: any `Transfer`, `Approval`, `Unpaused` or second `Upgraded` event. `ON-CHAIN`
+No `Transfer`, `Approval`, `Unpaused` or second `Upgraded` event was visible in the reviewed explorer history.
 
 The allowlisting executed 2 h 15 m 36 s after the timelock started (10:21:35 minus 08:05:59), which is longer than the 7,200 s lock and inside the 86,400 s window, consistent with how the contract's `timeLocked` modifier works (section 4.4).
 
@@ -173,7 +174,8 @@ Other control asymmetries worth knowing:
 |---|---|---|
 | Token address | `0x7e0AEdc93d9f898bE835A44BFcA3842E52416B82` ([BaseScan token page](https://basescan.org/token/0x7e0AEdc93d9f898bE835A44BFcA3842E52416B82) lists a jpmorgan.com deposit-tokens link, and [JPMorgan](https://www.jpmorgan.com/kinexys/content-hub/deposit-tokens) says both contracts can be viewed) | `ON-CHAIN` + `ISSUER` |
 | Implementation (EIP-1967 slot) | `0x620244706Ba6c771eC417662A0Bfb6Fe6D1C5AE2` | `ON-CHAIN` |
-| Snapshot | Base block 63303597, 28 Nov 2026 07:31:35 UTC, hash `0x9d568890…ab5857` | `ON-CHAIN` |
+| Historical direct-read snapshot | Base block 63303597, 28 Nov 2026 07:31:35 UTC, hash `0x9d568890…ab5857` | `ON-CHAIN` |
+| Latest direct-read snapshot | Base block 64365023, 30 Nov 2026 (timestamp and hash recorded in the latest audit report) | `ON-CHAIN` |
 | `decimals()` | 2 | `ON-CHAIN` |
 | `totalSupply()` | 100,100,000 raw = **1,001,000.00 JPMD** | `ON-CHAIN` |
 | `cap()` | 500,000,000 raw = 5,000,000.00 JPMD | `ON-CHAIN` |
@@ -186,6 +188,10 @@ Other control asymmetries worth knowing:
 | Holder 1 | `0xAF66bdc2909446CC44e4C7b1Eb31C77039f6c8E6`: 1,000,000 JPMD (99.9001%) | `ON-CHAIN` via explorer |
 | Holder 2 | `0xB306a959F03B79C33463437D33e92E7abE68bcF7`: 1,000 JPMD (0.0999%) | `ON-CHAIN` via explorer |
 | History span | First transfer 20 Jun 2025; last transfer 20 Feb 2026 (none since, per the exports) | `ON-CHAIN` via explorer |
+
+**Snapshot timing:** Ethereum and Base were inspected at different block heights and times. These are independent observations, not a synchronized cross-chain snapshot.
+
+Latest direct-read update: The contract state was re-read on 30 November 2026 at Base block 64365023. The transfer history, holder distribution and supply reconciliation below are based on the BaseScan exports reviewed on 28 November 2026; they have not been independently refreshed as part of this latest RPC snapshot.
 
 How the two deployments compare:
 
@@ -250,7 +256,7 @@ I verified the middle column on-chain and the other two from publications. That 
 - **The technology under Citi's and HSBC's ledgers.** Citi says private-permissioned; HSBC's release does not name one.
 - **Any bank's liabilities or reserves.** Token supply is not a balance-sheet reconciliation.
 - **Rayls' production adoption for tokenized deposits.** I relied on Rayls' own statements and a summary of the central bank's pilot report.
-- **Anything after 28 November 2026 07:31 UTC.** These are snapshots. Contract state can change.
+- **Anything after the snapshot times recorded for each network.** Ethereum and Base were inspected at different times. These are snapshots; contract state can     change.
 - **Scope disclaimer:** This repository documents a read-only, snapshot-based on-chain investigation. It is not a formal smart-contract security audit, proof-of-reserves verification, legal assessment, or verification of JPMD's internal controls.
 
 ---
@@ -264,7 +270,8 @@ I verified the middle column on-chain and the other two from publications. That 
 │   ├── jpmd_audit.py                      read-only audit script (no keys, no transactions)
 │   └── userop_senders.py                  resolves who actually acted in each ERC-4337 transaction
 └── evidence/
-    ├── jpmd_audit_report.txt              raw script output at Ethereum block 26529857 / Base block 63303597
+    ├── jpmd_audit_report.txt              latest snapshot: 30 Nov 2026  raw script output at Ethereum block 26529894 / Base block 64365023
+    ├── jpmd_audit_report_2026-11-28.txt   historical snapshot 28-nov-2026 raw script output at Ethereum block 26512244 / Base block 63303597
     ├── eth_reads_block_26494128.txt       the earlier Ethereum snapshot (raw outputs, block hash, time)
     ├── userop_senders_report.txt          actor per event
     ├── the two BaseScan CSV exports        used for the 48-transfer reconciliation
@@ -275,11 +282,11 @@ I verified the middle column on-chain and the other two from publications. That 
 2. Edit `ETH_RPC`, `BASE_RPC` and (optionally) `BASE_FROM_BLOCK` at the top of `scripts/jpmd_audit.py`.
 3. `python scripts/jpmd_audit.py`, then `python scripts/userop_senders.py` (set `ETH_RPC` in both)
 
-Raw reads without the script (replace the RPC URL; `0x1948b74` is block 26512244):
+Raw reads without the script (replace the RPC URL; `0x194d066` is block 26529894):
 
 ```bash
 curl -s -X POST $ETH_RPC -H 'content-type: application/json' --data \
-'{"jsonrpc":"2.0","id":1,"method":"eth_call","params":[{"to":"0xb2906cCED1b2c8330480414CeFA1eb52bDBd73A3","data":"0x18160ddd"},"0x1948b74"]}'
+'{"jsonrpc":"2.0","id":1,"method":"eth_call","params":[{"to":"0xb2906cCED1b2c8330480414CeFA1eb52bDBd73A3","data":"0x18160ddd"},""0x194d066""]}'
 ```
 
 | Call | Selector |
@@ -303,7 +310,7 @@ Some public RPC endpoints reject historical `eth_getLogs` queries. The script re
 
 ## 8. Sources
 
-All accessed 28 November 2026 unless noted.
+Sources and explorer data were reviewed on the dates stated in each section. This README reflects research conducted through 30 November 2026.
 
 **Issuer and bank publications**
 1. J.P. Morgan, "JPM Coin goes live on Ethereum", 19 Oct 2026 — https://www.jpmorgan.com/payments/newsroom/jpm-coin-live-on-ethereum
