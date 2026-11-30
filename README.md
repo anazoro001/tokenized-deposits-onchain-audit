@@ -85,7 +85,7 @@ I wanted to test the claim that a bank token on a public chain is still controll
 | `paused()` | true | true | true |
 | `lockPeriod()` / `lockExpiryPeriod()` | not recorded | 7,200 s / 86,400 s | 7,200 s / 86,400 s |
 
-The Etherscan "Read as Proxy" view returned the same values as my raw RPC calls, so two independent routes agree. Raw outputs: block 26529894 in [`evidence/jpmd_audit_report.txt`](evidence/jpmd_audit_report.txt); block 26512244 in the historical 28 November snapshot; block 26494128 in [`evidence/eth_reads_block_26494128.txt`](evidence/eth_reads_block_26494128) (from my first read script). Screenshots: `evidence/screenshots/`. Actor table: `evidence/userop_senders_report.txt`.
+The Etherscan "Read as Proxy" view returned the same values as my raw RPC calls, so two independent routes agree. Raw outputs: block 26529894 in [`evidence/jpmd_audit_report.txt`](evidence/jpmd_audit_report.txt); block 26512244 in [`evidence/jpmd_audit_report_2026-11-28.txt`](evidence/jpmd_audit_report_2026-11-28.txt); block 26494128 in [`evidence/eth_reads_block_26494128.txt`](evidence/eth_reads_block_26494128) (from my first read script). Screenshots: `evidence/screenshots/`. Actor table: `evidence/userop_senders_report.txt`.
 
 ### 4.2 Ethereum: event history
 
