@@ -2,7 +2,7 @@
 
 **Financial institutions use two kinds of ledgers for tokenized deposits: private permissioned platforms run by the bank, such as [Citi Token Services](https://www.citigroup.com/global/news/press-release/2026/citi-token-services-expands-global-footprint-japan-united-arab-emirates), and public EVM blockchains where a bank issues a restricted token, as [JPMorgan does with JPM Coin (JPMD) on Base and Ethereum](https://www.jpmorgan.com/payments/newsroom/jpm-coin-live-on-ethereum). HSBC's [Tokenised Deposit Service](https://www.about.hsbc.com.hk/news-and-media/hsbc-and-standard-chartered-execute-first-live-tokenised-deposit-transaction-on-swifts-blockchain) is live in six markets without naming its ledger, and on the one token contract I could inspect directly (JPMD on Ethereum), an allowlist, a pause switch and separate issuer, burner, allowlist and upgrader roles decide who can hold and move the token.**
 
-*Author: Anazoro · Research started 28 November 2026 · Updated 30 November 2026 · All on-chain reads are read-only and pinned to block numbers and hashes (see [Evidence](#4-what-i-checked-myself-the-jpmd-contracts-on-ethereum-and-base)) · This is research, not legal or financial advice.*
+*Author: Anazoro · Research started 25 November 2026 · Updated 30 November 2026 · All on-chain reads are read-only and pinned to block numbers and hashes (see [Evidence](#4-what-i-checked-myself-the-jpmd-contracts-on-ethereum-and-base)) · This is research, not legal or financial advice.*
 
 ---
 
@@ -85,11 +85,11 @@ I wanted to test the claim that a bank token on a public chain is still controll
 | `paused()` | true | true | true |
 | `lockPeriod()` / `lockExpiryPeriod()` | not recorded | 7,200 s / 86,400 s | 7,200 s / 86,400 s |
 
-The Etherscan "Read as Proxy" view returned the same values as my raw RPC calls, so two independent routes agree. Raw outputs: block 26529894 in [`evidence/jpmd_audit_report.txt`](evidence/jpmd_audit_report.txt); block 26512244 in [`evidence/jpmd_audit_report_2026-11-28.txt`](evidence/jpmd_audit_report_2026-11-28.txt); block 26494128 in [`evidence/eth_reads_block_26494128.txt`](evidence/eth_reads_block_26494128) (from my first read script). Screenshots: `evidence/screenshots/`. Actor table: `evidence/userop_senders_report.txt`.
+The Etherscan "Read as Proxy" view returned the same values as my raw RPC calls, so two independent routes agree. Raw outputs: block 26529894 in [`evidence/jpmd_audit_report.txt`](evidence/jpmd_audit_report.txt); block 26512244 in [`evidence/jpmd_audit_report_2026-11-28.txt`](evidence/jpmd_audit_report_2026-11-28.txt); block 26494128 in [`evidence/eth_reads_block_26494128.txt`](evidence/eth_reads_block_26494128.txt) (from my first read script). Screenshots: `evidence/screenshots/`. Actor table: `evidence/userop_senders_report.txt`.
 
 ### 4.2 Ethereum: event history
 
-Etherscan's Events tab showed 17 events for the proxy when checked on 28 November 2026. I reviewed the displayed history manually; this is explorer-derived evidence rather than an RPC event-log scan.
+Etherscan's Events tab showed 17 events for the proxy when checked on 26 November 2026. I reviewed the displayed history manually; this is explorer-derived evidence rather than an RPC event-log scan.
 
 | Block | When (UTC) | Event | Detail |
 |---|---|---|---|
@@ -175,7 +175,7 @@ Other control asymmetries worth knowing:
 | Token address | `0x7e0AEdc93d9f898bE835A44BFcA3842E52416B82` ([BaseScan token page](https://basescan.org/token/0x7e0AEdc93d9f898bE835A44BFcA3842E52416B82) lists a jpmorgan.com deposit-tokens link, and [JPMorgan](https://www.jpmorgan.com/kinexys/content-hub/deposit-tokens) says both contracts can be viewed) | `ON-CHAIN` + `ISSUER` |
 | Implementation (EIP-1967 slot) | `0x620244706Ba6c771eC417662A0Bfb6Fe6D1C5AE2` | `ON-CHAIN` |
 | Historical direct-read snapshot | Base block 63303597, 28 Nov 2026 07:31:35 UTC, hash `0x9d568890…ab5857` | `ON-CHAIN` |
-| Latest direct-read snapshot | Base block 64365023, 30 Nov 2026 (timestamp and hash recorded in the latest audit report) | `ON-CHAIN` |
+| Latest direct-read snapshot | Base block 64365023, 30 Nov 2026  18:29:40 UTC, hash 0x8dc21265…680b4d | `ON-CHAIN` |
 | `decimals()` | 2 | `ON-CHAIN` |
 | `totalSupply()` | 100,100,000 raw = **1,001,000.00 JPMD** | `ON-CHAIN` |
 | `cap()` | 500,000,000 raw = 5,000,000.00 JPMD | `ON-CHAIN` |
@@ -206,7 +206,7 @@ BaseScan labels the displayed proxy source as a "similar match" rather than an e
 
 ### 4.6 JPMorgan's announcement against the on-chain state
 
-JPMorgan's [19 October 2026 release](https://www.jpmorgan.com/payments/newsroom/jpm-coin-live-on-ethereum) says JPM Coin is available to its institutional clients on Ethereum in addition to Base. My reads show that the Ethereum contract was deployed that same day and allowlisted one account, but had zero supply and was paused at the times I checked, 22 days after the pause on 6 November. Those facts are consistent with several readings: a staged rollout, minting on client demand, or a precautionary pause. The chain does not say which, and I make no claim about intent. The relevant point for readers is that "live on a public chain" and "tokens outstanding on that chain" are separate facts, and only the second can be checked by anyone with an RPC endpoint.
+JPMorgan's [19 October 2026 release](https://www.jpmorgan.com/payments/newsroom/jpm-coin-live-on-ethereum) says JPM Coin is available to its institutional clients on Ethereum in addition to Base. My reads show that the Ethereum contract was deployed that same day and allowlisted one account, but had zero supply and was paused at the times I checked, 24 days after the pause on 6 November. Those facts are consistent with several readings: a staged rollout, minting on client demand, or a precautionary pause. The chain does not say which, and I make no claim about intent. The relevant point for readers is that "live on a public chain" and "tokens outstanding on that chain" are separate facts, and only the second can be checked by anyone with an RPC endpoint.
 
 The Base side has its own timeline. The Base token contract was created on 20 June 2025, within days of the [June 2025 reports of JPMorgan's JPMD pilot on Base](https://www.fortune.com/crypto/2025/06/18/jpmorgan-chase-partners-deposit-token-crypto-institutional-clients-coinbase-partnership), and its recorded transfer history ends on 20 February 2026. JPMorgan's [Ethereum release](https://www.jpmorgan.com/payments/newsroom/jpm-coin-live-on-ethereum) says JPM Coin first launched to institutional clients in November 2025. Whether activity continues on JPMorgan's private Kinexys systems rather than these public contracts is not something the public-chain data can show.
 
@@ -286,7 +286,7 @@ Raw reads without the script (replace the RPC URL; `0x194d066` is block 26529894
 
 ```bash
 curl -s -X POST $ETH_RPC -H 'content-type: application/json' --data \
-'{"jsonrpc":"2.0","id":1,"method":"eth_call","params":[{"to":"0xb2906cCED1b2c8330480414CeFA1eb52bDBd73A3","data":"0x18160ddd"},""0x194d066""]}'
+'{"jsonrpc":"2.0","id":1,"method":"eth_call","params":[{"to":"0xb2906cCED1b2c8330480414CeFA1eb52bDBd73A3","data":"0x18160ddd"},"0x194d066"]}'
 ```
 
 | Call | Selector |
