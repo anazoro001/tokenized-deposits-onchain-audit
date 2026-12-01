@@ -195,7 +195,7 @@ def decode(log):
         if name in ("Transfer", "Approval"):
             info = {"from": A(t[1]), "to": A(t[2]), "value": int(d or "0", 16)}
         elif name in ("Paused", "Unpaused"):
-            info = {"account": A(t[1])}
+            info = {"account": A(t[1]) if len(t) > 1 else checksum("0x" + d[-40:])}
         elif name in ("RoleGranted", "RoleRevoked"):
             info = {"role": t[1], "account": A(t[2]), "sender": A(t[3])}
         elif name in ("AccountAllowed", "AccountDisallowed"):
